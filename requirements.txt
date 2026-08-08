@@ -1,0 +1,23 @@
+# 桑榆膳养 (Sangyu Shanyang) - AI银发膳食管家
+# Python dependencies
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# UI
+streamlit>=1.28.0
+pandas>=2.0.0
+
+# Data & Validation
+pydantic>=2.5.0
+
+# Optional: LLM integration (for advanced NLP features)
+# openai>=1.0.0
+# langchain>=0.3.0
+# chromadb>=0.4.0
+
+# Development
+pytest>=7.4.0
+pytest-cov>=4.1.0
+httpx>=0.25.0  # for FastAPI testing

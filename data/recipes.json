@@ -1,0 +1,352 @@
+{
+  "recipes": [
+    {
+      "id": "recipe_001",
+      "name": "山药枸杞小米粥",
+      "category": "粥品",
+      "meal_type": ["早餐"],
+      "cooking_time": 45,
+      "difficulty": "简单",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_001", "name": "小米", "amount": "80g"},
+        {"food_id": "food_002", "name": "山药", "amount": "100g"},
+        {"food_id": "food_003", "name": "枸杞", "amount": "10g"},
+        {"name": "水", "amount": "1000ml"}
+      ],
+      "steps": [
+        "小米淘洗干净，清水浸泡20分钟",
+        "山药去皮切小丁",
+        "锅中加水烧开，放入小米，大火煮开后转小火",
+        "煮15分钟后加入山药丁，继续小火熬煮20分钟",
+        "加入枸杞，再煮5分钟即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 210,
+        "protein": 6.5,
+        "fat": 2.1,
+        "carbs": 42.0,
+        "fiber": 2.5
+      },
+      "tcm_benefits": "健脾养胃、益气滋阴、补肝明目",
+      "suitable_for": ["脾胃虚弱", "体虚乏力", "视力模糊", "失眠"],
+      "contraindications": ["腹泻者适量（枸杞润肠）"],
+      "tags": ["养胃", "滋补", "易消化", "经典药膳"]
+    },
+    {
+      "id": "recipe_002",
+      "name": "木耳红枣蒸鸡",
+      "category": "主菜",
+      "meal_type": ["午餐", "晚餐"],
+      "cooking_time": 35,
+      "difficulty": "简单",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_014", "name": "鸡腿肉", "amount": "200g"},
+        {"food_id": "food_004", "name": "黑木耳", "amount": "15g（干）"},
+        {"food_id": "food_007", "name": "红枣", "amount": "5颗"},
+        {"name": "姜", "amount": "3片"},
+        {"name": "生抽", "amount": "1勺"},
+        {"name": "料酒", "amount": "1勺"}
+      ],
+      "steps": [
+        "黑木耳提前泡发2小时，洗净撕小朵",
+        "红枣去核切半",
+        "鸡肉切块，加入生抽、料酒、姜片腌制15分钟",
+        "将木耳、红枣与鸡块混合，放入蒸碗",
+        "蒸锅水开后蒸20分钟即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 245,
+        "protein": 22.0,
+        "fat": 8.5,
+        "carbs": 16.0,
+        "fiber": 3.0
+      },
+      "tcm_benefits": "益气补血、滋阴润燥、健脾养胃",
+      "suitable_for": ["贫血", "体虚", "高血压", "冠心病"],
+      "contraindications": ["感冒发热期间不宜"],
+      "tags": ["补血", "低脂", "高蛋白", "降压"]
+    },
+    {
+      "id": "recipe_003",
+      "name": "莲子百合银耳羹",
+      "category": "甜品/羹汤",
+      "meal_type": ["下午茶", "加餐"],
+      "cooking_time": 60,
+      "difficulty": "简单",
+      "servings": 3,
+      "ingredients": [
+        {"food_id": "food_016", "name": "银耳", "amount": "15g（干）"},
+        {"food_id": "food_010", "name": "莲子", "amount": "30g"},
+        {"name": "百合", "amount": "15g（干）"},
+        {"food_id": "food_003", "name": "枸杞", "amount": "5g"},
+        {"name": "冰糖", "amount": "适量"}
+      ],
+      "steps": [
+        "银耳提前泡发4小时，撕小朵去蒂",
+        "莲子、百合提前泡发1小时",
+        "银耳放入锅中加足量水，大火煮开后转小火熬40分钟",
+        "加入莲子、百合，继续熬15分钟",
+        "加入枸杞、冰糖，煮5分钟即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 155,
+        "protein": 5.2,
+        "fat": 0.8,
+        "carbs": 32.0,
+        "fiber": 8.5
+      },
+      "tcm_benefits": "滋阴润肺、养心安神、健脾补肾",
+      "suitable_for": ["失眠", "口干咽燥", "肺虚久咳", "免疫力低下"],
+      "contraindications": ["风寒咳嗽者不宜", "糖尿病患者去冰糖"],
+      "tags": ["滋阴", "安神", "润肺", "美容"]
+    },
+    {
+      "id": "recipe_004",
+      "name": "鲫鱼豆腐汤",
+      "category": "汤品",
+      "meal_type": ["午餐", "晚餐"],
+      "cooking_time": 40,
+      "difficulty": "中等",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_005", "name": "鲫鱼", "amount": "1条（约300g）"},
+        {"food_id": "food_015", "name": "豆腐", "amount": "200g"},
+        {"name": "姜", "amount": "5片"},
+        {"name": "葱", "amount": "2根"},
+        {"name": "料酒", "amount": "1勺"},
+        {"name": "盐", "amount": "适量"}
+      ],
+      "steps": [
+        "鲫鱼处理干净，鱼身两面划刀，用料酒和姜片腌制10分钟",
+        "豆腐切块，放入淡盐水中浸泡10分钟",
+        "热锅凉油，放入姜片爆香，鲫鱼两面煎至微黄",
+        "加入开水（没过鱼身），大火煮沸后转中小火煮15分钟",
+        "加入豆腐，继续煮8分钟",
+        "加盐调味，撒葱花即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 195,
+        "protein": 22.5,
+        "fat": 8.0,
+        "carbs": 5.0,
+        "fiber": 0.5
+      },
+      "tcm_benefits": "健脾利湿、和中开胃、益气补钙",
+      "suitable_for": ["脾胃虚弱", "水肿", "产后体虚", "骨质疏松"],
+      "contraindications": ["痛风发作期慎用"],
+      "tags": ["补钙", "高蛋白", "易消化", "利水"]
+    },
+    {
+      "id": "recipe_005",
+      "name": "燕麦南瓜粥",
+      "category": "粥品",
+      "meal_type": ["早餐"],
+      "cooking_time": 30,
+      "difficulty": "简单",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_006", "name": "燕麦", "amount": "60g"},
+        {"food_id": "food_011", "name": "南瓜", "amount": "150g"},
+        {"name": "水", "amount": "800ml"}
+      ],
+      "steps": [
+        "南瓜去皮去籽，切小丁",
+        "燕麦清洗备用",
+        "锅中加水烧开，放入南瓜丁煮10分钟至软",
+        "加入燕麦，中火煮10分钟，期间不断搅拌",
+        "煮至粘稠即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 178,
+        "protein": 6.5,
+        "fat": 3.5,
+        "carbs": 32.0,
+        "fiber": 5.5
+      },
+      "tcm_benefits": "健脾养胃、补中益气、降糖降脂",
+      "suitable_for": ["糖尿病", "高血压", "高血脂", "便秘"],
+      "contraindications": ["麸质过敏者替换燕麦"],
+      "tags": ["低GI", "高纤维", "降糖", "护心"]
+    },
+    {
+      "id": "recipe_006",
+      "name": "枸杞红枣蒸核桃",
+      "category": "零食/小食",
+      "meal_type": ["加餐", "零食"],
+      "cooking_time": 15,
+      "difficulty": "简单",
+      "servings": 1,
+      "ingredients": [
+        {"food_id": "food_003", "name": "枸杞", "amount": "10g"},
+        {"food_id": "food_007", "name": "红枣", "amount": "5颗"},
+        {"food_id": "food_012", "name": "核桃仁", "amount": "20g"},
+        {"name": "蜂蜜", "amount": "适量（可选）"}
+      ],
+      "steps": [
+        "红枣去核切片",
+        "核桃仁掰小块",
+        "将红枣、枸杞、核桃放入小碗",
+        "蒸锅水开后蒸10分钟",
+        "食用前可加少许蜂蜜调味（糖尿病患者不加）"
+      ],
+      "nutrition_per_serving": {
+        "calories": 185,
+        "protein": 5.0,
+        "fat": 9.5,
+        "carbs": 22.0,
+        "fiber": 3.5
+      },
+      "tcm_benefits": "补肝肾、益精血、健脑安神",
+      "suitable_for": ["用脑过度", "记忆力下降", "腰膝酸软", "失眠"],
+      "contraindications": ["糖尿病患者少食红枣，去蜂蜜"],
+      "tags": ["健脑", "补肾", "安神", "便携"]
+    },
+    {
+      "id": "recipe_007",
+      "name": "芹菜木耳炒山药",
+      "category": "主菜",
+      "meal_type": ["午餐", "晚餐"],
+      "cooking_time": 15,
+      "difficulty": "简单",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_013", "name": "芹菜", "amount": "150g"},
+        {"food_id": "food_004", "name": "黑木耳", "amount": "10g（干）"},
+        {"food_id": "food_002", "name": "山药", "amount": "100g"},
+        {"name": "蒜", "amount": "2瓣"},
+        {"name": "盐", "amount": "适量"},
+        {"name": "食用油", "amount": "1勺"}
+      ],
+      "steps": [
+        "黑木耳提前泡发，撕小朵",
+        "芹菜去筋切段，山药去皮切片（戴手套防过敏）",
+        "锅中水烧开，山药焯水1分钟捞出",
+        "热锅凉油，蒜末爆香",
+        "放入芹菜大火翻炒1分钟",
+        "加入木耳、山药，继续翻炒2分钟",
+        "加盐调味即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 95,
+        "protein": 3.5,
+        "fat": 3.0,
+        "carbs": 14.0,
+        "fiber": 4.0
+      },
+      "tcm_benefits": "平肝降压、健脾养胃、益气活血",
+      "suitable_for": ["高血压", "高血脂", "脾胃虚弱", "便秘"],
+      "contraindications": ["低血压者适量（芹菜降压）"],
+      "tags": ["降压", "低脂", "清爽", "三高友好"]
+    },
+    {
+      "id": "recipe_008",
+      "name": "红枣桂圆薏米粥",
+      "category": "粥品",
+      "meal_type": ["早餐", "晚餐"],
+      "cooking_time": 50,
+      "difficulty": "简单",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_018", "name": "薏米", "amount": "50g"},
+        {"food_id": "food_007", "name": "红枣", "amount": "6颗"},
+        {"food_id": "food_020", "name": "桂圆", "amount": "10颗"},
+        {"food_id": "food_001", "name": "小米", "amount": "30g"}
+      ],
+      "steps": [
+        "薏米提前浸泡2小时",
+        "红枣去核切半，桂圆去壳去核",
+        "锅中加足量水，放入薏米，大火煮开后转小火煮20分钟",
+        "加入小米，继续煮15分钟",
+        "加入红枣、桂圆，煮10分钟至粘稠即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 230,
+        "protein": 7.0,
+        "fat": 2.0,
+        "carbs": 48.0,
+        "fiber": 3.5
+      },
+      "tcm_benefits": "健脾祛湿、补血安神、养心益智",
+      "suitable_for": ["脾虚湿盛", "失眠", "气血不足", "水肿"],
+      "contraindications": ["孕妇慎用（薏米）", "糖尿病患者适量"],
+      "tags": ["祛湿", "补血", "安神", "养颜"]
+    },
+    {
+      "id": "recipe_009",
+      "name": "番茄豆腐菌菇汤",
+      "category": "汤品",
+      "meal_type": ["午餐", "晚餐"],
+      "cooking_time": 20,
+      "difficulty": "简单",
+      "servings": 2,
+      "ingredients": [
+        {"food_id": "food_017", "name": "西红柿", "amount": "1个（约150g）"},
+        {"food_id": "food_015", "name": "嫩豆腐", "amount": "150g"},
+        {"name": "金针菇", "amount": "100g"},
+        {"name": "鸡蛋", "amount": "1个"},
+        {"name": "盐", "amount": "适量"},
+        {"name": "香油", "amount": "少许"}
+      ],
+      "steps": [
+        "西红柿切小块，豆腐切丁，金针菇去根洗净",
+        "锅中少许油，放入西红柿炒出汁",
+        "加入开水500ml，大火烧开",
+        "放入金针菇煮3分钟",
+        "放入豆腐丁，煮2分钟",
+        "打入蛋花，加盐调味",
+        "淋少许香油出锅"
+      ],
+      "nutrition_per_serving": {
+        "calories": 120,
+        "protein": 10.0,
+        "fat": 4.5,
+        "carbs": 10.0,
+        "fiber": 2.0
+      },
+      "tcm_benefits": "生津止渴、健脾开胃、清热消暑",
+      "suitable_for": ["食欲不振", "高血压", "高血脂", "更年期"],
+      "contraindications": ["脾胃虚寒者加姜"],
+      "tags": ["低卡", "高蛋白", "开胃", "快手菜"]
+    },
+    {
+      "id": "recipe_010",
+      "name": "核桃山药炖排骨",
+      "category": "主菜/汤品",
+      "meal_type": ["午餐", "晚餐"],
+      "cooking_time": 90,
+      "difficulty": "中等",
+      "servings": 3,
+      "ingredients": [
+        {"name": "猪小排", "amount": "300g"},
+        {"food_id": "food_002", "name": "山药", "amount": "200g"},
+        {"food_id": "food_012", "name": "核桃仁", "amount": "30g"},
+        {"food_id": "food_003", "name": "枸杞", "amount": "10g"},
+        {"name": "姜", "amount": "5片"},
+        {"name": "料酒", "amount": "1勺"},
+        {"name": "盐", "amount": "适量"}
+      ],
+      "steps": [
+        "排骨斩小块，冷水下锅加料酒焯水去血沫",
+        "山药去皮切滚刀块，核桃仁掰小块",
+        "焯好的排骨洗净，放入炖锅加足量热水",
+        "加入姜片，大火烧开转小火炖40分钟",
+        "加入山药、核桃，继续炖20分钟",
+        "加入枸杞，炖5分钟",
+        "加盐调味即可"
+      ],
+      "nutrition_per_serving": {
+        "calories": 310,
+        "protein": 20.0,
+        "fat": 16.0,
+        "carbs": 18.0,
+        "fiber": 2.5
+      },
+      "tcm_benefits": "补肾健骨、健脾益气、益智安神",
+      "suitable_for": ["骨质疏松", "腰膝酸软", "记忆力下降", "体虚"],
+      "contraindications": ["高血脂患者去浮油"],
+      "tags": ["补钙", "补肾", "健脑", "滋补"]
+    }
+  ]
+}

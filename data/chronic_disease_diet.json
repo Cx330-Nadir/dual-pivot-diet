@@ -1,0 +1,150 @@
+{
+  "diseases": [
+    {
+      "id": "disease_001",
+      "name": "高血压",
+      "name_en": "Hypertension",
+      "description": "以体循环动脉血压持续升高为主要特征的慢性疾病",
+      "dietary_principles": [
+        "低盐饮食：每日食盐摄入量控制在5g以下",
+        "低脂饮食：减少饱和脂肪酸和反式脂肪酸摄入",
+        "高钾饮食：多摄入富含钾的食物",
+        "高钙饮食：适量增加钙质摄入",
+        "控制总热量：维持健康体重"
+      ],
+      "recommended_foods": ["food_013", "food_008", "food_017", "food_001", "food_006", "food_011", "food_015"],
+      "foods_to_avoid": ["高盐食物", "腌制食品", "肥肉", "动物内脏", "油炸食品"],
+      "key_nutrients": [
+        {"nutrient": "钾", "daily_target": "3500mg", "importance": "促进钠排出，降低血压"},
+        {"nutrient": "钙", "daily_target": "800mg", "importance": "维持血管正常收缩功能"},
+        {"nutrient": "镁", "daily_target": "350mg", "importance": "舒张血管，辅助降压"}
+      ],
+      "drug_interactions": [
+        {"drug": "华法林", "food": "菠菜", "effect": "维生素K影响药效", "advice": "保持绿叶蔬菜摄入量稳定"},
+        {"drug": "ACEI类降压药", "food": "高钾食物", "effect": "可能引起高钾血症", "advice": "监测血钾，控制高钾食物摄入"}
+      ]
+    },
+    {
+      "id": "disease_002",
+      "name": "糖尿病",
+      "name_en": "Diabetes Mellitus",
+      "description": "以高血糖为特征的代谢性疾病",
+      "dietary_principles": [
+        "控制碳水化合物总量：合理分配三餐碳水摄入",
+        "选择低GI食物：优先选择血糖生成指数低的食物",
+        "高膳食纤维：增加膳食纤维摄入量",
+        "定时定量：规律进食，避免血糖波动",
+        "优质蛋白：适量摄入优质蛋白质"
+      ],
+      "recommended_foods": ["food_006", "food_002", "food_008", "food_009", "food_011", "food_015", "food_001"],
+      "foods_to_avoid": ["含糖饮料", "甜点", "精白米面", "高糖水果", "油炸食品"],
+      "key_nutrients": [
+        {"nutrient": "膳食纤维", "daily_target": "25-30g", "importance": "延缓血糖吸收，改善胰岛素敏感性"},
+        {"nutrient": "优质蛋白", "daily_target": "1.0-1.2g/kg体重", "importance": "维持肌肉质量，辅助血糖控制"},
+        {"nutrient": "铬", "daily_target": "200μg", "importance": "增强胰岛素活性"}
+      ]
+    },
+    {
+      "id": "disease_003",
+      "name": "高脂血症",
+      "name_en": "Hyperlipidemia",
+      "description": "血液中脂质水平异常升高的代谢性疾病",
+      "dietary_principles": [
+        "低脂饮食：减少总脂肪摄入，尤其是饱和脂肪",
+        "增加不饱和脂肪酸：适量摄入植物油和深海鱼",
+        "高膳食纤维：增加可溶性膳食纤维",
+        "控制胆固醇摄入：每日<300mg",
+        "适量植物固醇：有助于降低胆固醇"
+      ],
+      "recommended_foods": ["food_006", "food_004", "food_008", "food_013", "food_009", "food_012", "food_015"],
+      "foods_to_avoid": ["动物内脏", "肥肉", "黄油", "油炸食品", "烘焙糕点"],
+      "key_nutrients": [
+        {"nutrient": "不饱和脂肪酸", "daily_target": "占总热量15-20%", "importance": "降低LDL-C，升高HDL-C"},
+        {"nutrient": "膳食纤维", "daily_target": "25-30g", "importance": "减少胆固醇吸收"},
+        {"nutrient": "植物固醇", "daily_target": "2g", "importance": "竞争性抑制胆固醇吸收"}
+      ]
+    },
+    {
+      "id": "disease_004",
+      "name": "骨质疏松",
+      "name_en": "Osteoporosis",
+      "description": "骨量减少、骨微结构破坏导致骨骼脆性增加的疾病",
+      "dietary_principles": [
+        "高钙饮食：保证充足的钙摄入",
+        "补充维生素D：促进钙吸收",
+        "优质蛋白：维持骨骼有机质",
+        "适量磷：钙磷比例平衡",
+        "限制咖啡因和酒精"
+      ],
+      "recommended_foods": ["food_015", "food_009", "food_005", "food_004", "food_012", "food_008", "food_019"],
+      "foods_to_avoid": ["浓茶", "咖啡", "碳酸饮料", "高盐食物", "过量酒精"],
+      "key_nutrients": [
+        {"nutrient": "钙", "daily_target": "1000-1200mg", "importance": "骨骼主要构成成分"},
+        {"nutrient": "维生素D", "daily_target": "800-1000IU", "importance": "促进肠道钙吸收"},
+        {"nutrient": "蛋白质", "daily_target": "1.0-1.2g/kg体重", "importance": "维持骨骼有机基质"}
+      ]
+    },
+    {
+      "id": "disease_005",
+      "name": "冠心病",
+      "name_en": "Coronary Heart Disease",
+      "description": "冠状动脉粥样硬化导致心肌供血不足的心脏疾病",
+      "dietary_principles": [
+        "低盐低脂：减少钠和饱和脂肪摄入",
+        "增加Omega-3：多吃深海鱼类",
+        "高抗氧化食物：多摄入富含抗氧化物质的食物",
+        "控制总热量：维持理想体重",
+        "适量饮酒：红酒适量（遵医嘱）"
+      ],
+      "recommended_foods": ["food_004", "food_006", "food_005", "food_013", "food_012", "food_008", "food_017", "food_011"],
+      "foods_to_avoid": ["动物内脏", "肥肉", "油炸食品", "加工肉制品", "高盐食品"],
+      "key_nutrients": [
+        {"nutrient": "Omega-3", "daily_target": "1-2g", "importance": "抗炎、降脂、抗动脉粥样硬化"},
+        {"nutrient": "抗氧化物质", "daily_target": "多种来源", "importance": "保护血管内皮，延缓动脉硬化"},
+        {"nutrient": "钾", "daily_target": "3500mg", "importance": "维持心肌正常电活动"}
+      ]
+    },
+    {
+      "id": "disease_006",
+      "name": "慢性胃炎",
+      "name_en": "Chronic Gastritis",
+      "description": "胃黏膜慢性炎症性疾病",
+      "dietary_principles": [
+        "少食多餐：每日5-6餐，减轻胃负担",
+        "温和饮食：避免过冷过热过硬的食物",
+        "细嚼慢咽：充分咀嚼减轻胃负担",
+        "易消化：选择易消化的食物",
+        "避免刺激：忌辛辣、过酸、过甜"
+      ],
+      "recommended_foods": ["food_001", "food_002", "food_011", "food_014", "food_005", "food_015", "food_016"],
+      "foods_to_avoid": ["辛辣食物", "油炸食品", "咖啡", "浓茶", "酒精", "过酸水果"],
+      "key_nutrients": [
+        {"nutrient": "蛋白质", "daily_target": "1.0-1.2g/kg体重", "importance": "修复胃黏膜"},
+        {"nutrient": "维生素B12", "daily_target": "2.4μg", "importance": "预防萎缩性胃炎相关贫血"},
+        {"nutrient": "锌", "daily_target": "11mg", "importance": "促进黏膜修复"}
+      ]
+    }
+  ],
+  "seasonal_guide": {
+    "spring": {
+      "principle": "养肝护肝，升发阳气",
+      "recommended_foods": ["food_019", "food_013", "food_003", "food_005"],
+      "tcm_advice": "省酸增甘，以养脾气"
+    },
+    "summer": {
+      "principle": "养心安神，清热解暑",
+      "recommended_foods": ["food_017", "food_011", "food_010", "food_020"],
+      "tcm_advice": "省苦增辛，以养肺气"
+    },
+    "autumn": {
+      "principle": "滋阴润燥，养肺生津",
+      "recommended_foods": ["food_002", "food_016", "food_012", "food_007", "food_008"],
+      "tcm_advice": "省辛增酸，以养肝气"
+    },
+    "winter": {
+      "principle": "温补肾阳，藏精固本",
+      "recommended_foods": ["food_002", "food_003", "food_007", "food_012", "food_014", "food_020"],
+      "tcm_advice": "省咸增苦，以养心气"
+    }
+  }
+}
