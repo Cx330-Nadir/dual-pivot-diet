@@ -217,7 +217,7 @@ sangyu-shanyang/
 ## 🔗 相关链接
 
 - GOAI大赛官网：https://goaihz.com
-- 项目仓库：https://github.com/sangyu-shanyang/sangyu-shanyang
+- 项目仓库：https://github.com/Cx330-Nadir/dual-pivot-diet
 
 ---
 
