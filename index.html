@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双枢膳合 — 中西医双引擎驱动的银发膳食Agent系统</title>
+    <style>
+        :root {
+            --primary: #4a6d5c;
+            --primary-light: #6b9b7a;
+            --accent: #c49b4a;
+            --warm: #f5efe0;
+            --dark: #2c3e2d;
+            --light: #fafaf7;
+            --card: #ffffff;
+            --text: #3a3a3a;
+            --muted: #777;
+            --border: #e8e4d8;
+            --danger: #c0392b;
+            --warning: #e67e22;
+            --success: #27ae60;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+            color: var(--text);
+            background: var(--light);
+            line-height: 1.8;
+        }
+
+        /* ── Hero ─────────────────────────────────── */
+        .hero {
+            background: linear-gradient(160deg, #2c4a3a 0%, #4a6d5c 40%, #6b9b7a 70%, #8bae8a 100%);
+            color: white;
+            padding: 100px 24px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -80px; right: -120px;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -60px; left: -80px;
+            width: 360px; height: 360px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .hero .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            font-weight: 300;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .hero .slogan {
+            font-size: 1.5rem;
+            font-style: italic;
+            opacity: 0.85;
+            margin-top: 16px;
+            position: relative;
+        }
+        .hero .badge-row {
+            margin-top: 28px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .hero .badge {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-family: system-ui, sans-serif;
+        }
+
+        /* ── Layout ────────────────────────────────── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 72px 0;
+        }
+        section:nth-child(even) {
+            background: var(--warm);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 48px;
+            font-size: 1.05rem;
+        }
+
+        /* ── Pitch ─────────────────────────────────── */
+        .pitch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .pitch-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: box-shadow 0.2s;
+        }
+        .pitch-card:hover {
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+        }
+        .pitch-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+        .pitch-card h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        .pitch-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* ── Architecture ──────────────────────────── */
+        .arch-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 32px 0;
+        }
+        .arch-node {
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+            min-width: 110px;
+            font-family: system-ui, sans-serif;
+        }
+        .arch-node.small {
+            font-size: 0.78rem;
+            padding: 10px 14px;
+            min-width: 80px;
+        }
+        .arch-arrow {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* ── Comparison Table ──────────────────────── */
+        .dual-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+        }
+        .dual-table th {
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-family: system-ui, sans-serif;
+        }
+        .dual-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .dual-table tr:nth-child(even) td {
+            background: rgba(0,0,0,0.02);
+        }
+        .dual-table .col-label {
+            font-weight: 600;
+            color: var(--dark);
+            white-space: nowrap;
+        }
+
+        /* ── Agent Cards ───────────────────────────── */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+        }
+        .agent-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .agent-card .num {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: system-ui, sans-serif;
+        }
+        .agent-card h4 {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        .agent-card .role {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin: 4px 0;
+        }
+        .agent-card .desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ── Safety ────────────────────────────────── */
+        .safety-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .safety-badge {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: system-ui, sans-serif;
+        }
+        .safety-badge.critical {
+            background: #fde8e8;
+            color: var(--danger);
+            border: 1px solid #f5c6cb;
+        }
+        .safety-badge.warning {
+            background: #fef3e5;
+            color: var(--warning);
+            border: 1px solid #fce4c8;
+        }
+        .safety-badge.info {
+            background: #e8f5ec;
+            color: var(--success);
+            border: 1px solid #c3e6cb;
+        }
+
+        /* ── Closed Loop ───────────────────────────── */
+        .loop-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin: 24px 0;
+        }
+        .loop-step {
+            background: var(--card);
+            border: 2px solid var(--primary-light);
+            border-radius: 50%;
+            width: 100px; height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            text-align: center;
+            font-family: system-ui, sans-serif;
+        }
+        .loop-step .step-num {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .loop-arrow {
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        /* ── Demo ──────────────────────────────────── */
+        .demo-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .demo-box textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: system-ui, sans-serif;
+            resize: vertical;
+            min-height: 60px;
+        }
+        .demo-box button {
+            margin-top: 12px;
+            padding: 12px 32px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: system-ui, sans-serif;
+            transition: background 0.2s;
+        }
+        .demo-box button:hover { background: var(--primary-light); }
+        .demo-result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background: var(--warm);
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            font-family: system-ui, sans-serif;
+            display: none;
+        }
+        .demo-result.show { display: block; }
+        .demo-note {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* ── Footer ────────────────────────────────── */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 48px 24px;
+            font-size: 0.9rem;
+        }
+        footer .team {
+            font-size: 1.1rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+        footer .slogan-footer {
+            font-style: italic;
+            font-size: 1.05rem;
+            margin: 12px 0;
+            color: var(--accent);
+        }
+
+        /* ── Responsive ────────────────────────────── */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1rem; }
+            section { padding: 48px 0; }
+            h2 { font-size: 1.5rem; }
+            .arch-flow { flex-direction: column; }
+            .arch-arrow { transform: rotate(90deg); }
+            .loop-diagram { flex-direction: column; }
+            .loop-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════ Hero ════════════════ -->
+<header class="hero">
+    <h1>双枢膳合</h1>
+    <p class="subtitle">中西医双引擎驱动的银发膳食Agent系统</p>
+    <p class="slogan">"五智合璧，食养有方"</p>
+    <div class="badge-row">
+        <span class="badge">GOAI 2026</span>
+        <span class="badge">Boundless Agents</span>
+        <span class="badge">团队：桑榆膳养</span>
+        <span class="badge">Apache 2.0</span>
+    </div>
+</header>
+
+<!-- ════════════════ 产品定义 ════════════════ -->
+<section>
+<div class="container">
+    <h2>什么是双枢膳合？</h2>
+    <p class="section-sub">一个名字，三层含义</p>
+
+    <div class="pitch-grid">
+        <div class="pitch-card">
+            <div class="icon">⚕️</div>
+            <h3>双枢</h3>
+            <p>现代营养学 + 中医食疗<br>两大知识引擎并驾齐驱<br>互为表里，缺一不可</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">🍲</div>
+            <h3>膳合</h3>
+            <p>以膳食为媒介<br>融合中西医智慧<br>让每一餐都有据可循</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">🤖</div>
+            <h3>五智</h3>
+            <p>五个专职Agent各司其职<br>摄入理解 · 营养分析 · 膳食生成<br>安全校验 · 反馈优化</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ 为什么做 ════════════════ -->
+<section>
+<div class="container">
+    <h2>为什么需要双枢膳合？</h2>
+    <p class="section-sub">三个数字，一个现实</p>
+
+    <div class="pitch-grid">
+        <div class="pitch-card">
+            <div class="icon">👴</div>
+            <h3>2.97 亿</h3>
+            <p>中国 60 岁以上人口<br>每 5 个中国人中就有 1 位长者</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">💊</div>
+            <h3>75%</h3>
+            <p>患有至少一种慢性病<br>需要严格的饮食管理</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">🔍</div>
+            <h3>近乎为零</h3>
+            <p>面向老年人的个性化<br>膳食管理工具在市场上几乎空白</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ 双引擎 ════════════════ -->
+<section>
+<div class="container">
+    <h2>"双枢"：中西医双引擎</h2>
+    <p class="section-sub">不是替代，而是互补</p>
+
+    <table class="dual-table">
+        <thead>
+            <tr>
+                <th>维度</th>
+                <th>🧪 现代营养学引擎</th>
+                <th>🌿 中医食疗引擎</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-label">数据来源</td>
+                <td>《中国食物成分表》《居民膳食指南》</td>
+                <td>《中药大辞典》《食疗本草》</td>
+            </tr>
+            <tr>
+                <td class="col-label">关注维度</td>
+                <td>热量、蛋白质、GI值、微量元素</td>
+                <td>性味归经、功效、禁忌、药食同源</td>
+            </tr>
+            <tr>
+                <td class="col-label">输出</td>
+                <td>每日营养摄入目标、缺口分析</td>
+                <td>体质适配、季节调养、药膳推荐</td>
+            </tr>
+            <tr>
+                <td class="col-label">优势</td>
+                <td>量化精准、循证医学</td>
+                <td>整体观念、个体化辨证</td>
+            </tr>
+            <tr>
+                <td class="col-label">举例</td>
+                <td>钙需求 1200mg/日 → 推荐豆腐、鲫鱼</td>
+                <td>肾主骨 → 冬季补肾 → 核桃山药炖排骨</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</section>
+
+<!-- ════════════════ 五智架构 ════════════════ -->
+<section>
+<div class="container">
+    <h2>"五智"：5-Agent 协作管道</h2>
+    <p class="section-sub">五个专职Agent各司其职，安全校验不可绕过</p>
+
+    <!-- Pipeline -->
+    <div class="arch-flow">
+        <div class="arch-node small">👤 用户输入<br>"血压高早餐吃什么"</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">① IntakeAgent<br>摄入理解</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">② NutritionAgent<br>营养分析</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">③ RecipeAgent<br>膳食生成</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">④ SafetyAgent<br>安全校验 ⚠️</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node small">📋 结果交付</div>
+        <div class="arch-arrow" style="font-size:0.85rem">↻ 反馈</div>
+        <div class="arch-node small">⑤ FeedbackAgent<br>反馈优化</div>
+    </div>
+
+    <div class="agent-grid" style="margin-top:32px">
+        <div class="agent-card">
+            <div class="num">1</div>
+            <h4>IntakeAgent</h4>
+            <div class="role">摄入理解</div>
+            <div class="desc">意图分类、实体提取、需求结构化</div>
+        </div>
+        <div class="agent-card">
+            <div class="num">2</div>
+            <h4>NutritionAgent</h4>
+            <div class="role">营养分析</div>
+            <div class="desc">日需计算、疾病饮食指导、营养缺口分析</div>
+        </div>
+        <div class="agent-card">
+            <div class="num">3</div>
+            <h4>RecipeAgent</h4>
+            <div class="role">膳食生成</div>
+            <div class="desc">食谱匹配打分、周计划生成、偏好适配</div>
+        </div>
+        <div class="agent-card">
+            <div class="num">4</div>
+            <h4>SafetyAgent</h4>
+            <div class="role">安全校验</div>
+            <div class="desc">过敏检测、药物相互作用、疾病禁忌检查</div>
+        </div>
+        <div class="agent-card">
+            <div class="num">5</div>
+            <h4>FeedbackAgent</h4>
+            <div class="role">反馈优化</div>
+            <div class="desc">偏好学习、满意度追踪、持续优化</div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ 安全设计 ════════════════ -->
+<section>
+<div class="container">
+    <h2>安全校验：不可绕过的最后一道关</h2>
+    <p class="section-sub">一个AI推荐的食物如果和老人正在吃的药冲突，那就是医疗事故</p>
+
+    <div class="safety-row">
+        <div class="safety-badge critical">
+            🔴 过敏原检测<br><small>检测到过敏原 → 强制拦截</small>
+        </div>
+        <div class="safety-badge warning">
+            🟠 药物相互作用<br><small>氨氯地平 + 高钾食物 → 警告</small>
+        </div>
+        <div class="safety-badge warning">
+            🟠 疾病禁忌<br><small>糖尿病 + 高GI食材 → 提示</small>
+        </div>
+        <div class="safety-badge info">
+            🟢 营养过量检测<br><small>单日摄入 > 推荐量 150% → 提示</small>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ GOAI闭环 ════════════════ -->
+<section>
+<div class="container">
+    <h2>GOAI 完整任务闭环</h2>
+    <p class="section-sub">严格对应参赛手册要求的 7 个环节</p>
+
+    <div class="loop-diagram">
+        <div class="loop-step"><div class="step-num">1</div>用户输入</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><div class="step-num">2</div>任务理解</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><div class="step-num">3</div>流程编排</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><div class="step-num">4</div>知识库/工具调用</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><div class="step-num">5</div>结果交付</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><div class="step-num">6</div>异常处理</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><div class="step-num">7</div>效果验证</div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ 技术栈 ════════════════ -->
+<section>
+<div class="container">
+    <h2>技术栈</h2>
+    <p class="section-sub">可运行、可落地、可开源</p>
+
+    <div class="pitch-grid">
+        <div class="pitch-card">
+            <div class="icon">🐍</div>
+            <h3>Python 3.10+</h3>
+            <p>核心语言<br>零额外运行时依赖</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">⚡</div>
+            <h3>FastAPI</h3>
+            <p>REST API 后端<br>自动生成交互式文档</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">🎈</div>
+            <h3>Streamlit</h3>
+            <p>Web UI 前端<br>Python 原生，无需前端框架</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">🧪</div>
+            <h3>Pytest</h3>
+            <p>26 个自动化测试<br>覆盖全部核心管道</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">📦</div>
+            <h3>JSON 知识库</h3>
+            <p>20种食材 + 10道食谱<br>6种慢性病 + 4季养生</p>
+        </div>
+        <div class="pitch-card">
+            <div class="icon">🔓</div>
+            <h3>Apache 2.0</h3>
+            <p>完全开源<br>社区可贡献可复用</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ 交互演示 ════════════════ -->
+<section>
+<div class="container">
+    <h2>在线体验</h2>
+    <p class="section-sub">启动后端后，在此输入膳食问题即可获得AI推荐</p>
+
+    <div class="demo-box">
+        <label for="query"><strong>💬 告诉我您的需求：</strong></label>
+        <textarea id="query" placeholder="例如：我血压高，早餐吃什么好？ / 帮我制定一周膳食计划 / 有什么补钙的菜？"></textarea>
+        <button onclick="askAgent()">🍵 咨询双枢膳合</button>
+        <p class="demo-note" id="api-status">API 状态：检查中...</p>
+        <div class="demo-result" id="result"></div>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ 快速开始 ════════════════ -->
+<section>
+<div class="container">
+    <h2>30秒快速开始</h2>
+    <div class="demo-box" style="font-family:monospace; font-size:0.9rem">
+<pre style="background:#2c3e2d; color:#a5d6a7; padding:20px; border-radius:8px; overflow-x:auto;">
+# 1. 安装依赖
+pip install -r requirements.txt
+
+# 2. 运行测试（验证完整性）
+pytest tests/ -v
+
+# 3. 启动 API 后端
+uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+# → 打开 http://localhost:8000/docs 查看交互式 API 文档
+
+# 4. 启动 Web UI（新终端）
+streamlit run src/ui/app.py
+# → 打开 http://localhost:8501 体验完整界面</pre>
+    </div>
+</div>
+</section>
+
+<!-- ════════════════ Footer ════════════════ -->
+<footer>
+    <div class="team">桑榆膳养 团队</div>
+    <div class="slogan-footer">"五智合璧，食养有方"</div>
+    <p>双枢膳合 — 中西医双引擎驱动的银发膳食Agent系统</p>
+    <p style="margin-top:8px">GOAI 2026 · Boundless Agents · Apache 2.0 License</p>
+    <p style="margin-top:16px;font-size:0.8rem;opacity:0.6">
+        本系统为膳食建议工具，不构成医疗建议。如有严重疾病请咨询医生或注册营养师。
+    </p>
+</footer>
+
+<!-- ════════════════ Demo Script ════════════════ -->
+<script>
+const API_BASE = 'http://localhost:8000';
+
+// Check API status on load
+(async function checkAPI() {
+    const el = document.getElementById('api-status');
+    try {
+        const r = await fetch(API_BASE + '/api/health');
+        const d = await r.json();
+        el.innerHTML = '✅ API 已连接（食材' + d.foods_count + '种 · 食谱' + d.recipes_count + '道 · 疾病' + d.diseases_count + '种）';
+        el.style.color = '#27ae60';
+    } catch(e) {
+        el.innerHTML = '⚠️ API 未启动，请先运行：uvicorn src.main:app --port 8000';
+        el.style.color = '#e67e22';
+    }
+})();
+
+async function askAgent() {
+    const query = document.getElementById('query').value.trim();
+    const resultEl = document.getElementById('result');
+
+    if (!query) {
+        resultEl.className = 'demo-result show';
+        resultEl.innerHTML = '⚠️ 请输入您的问题';
+        return;
+    }
+
+    resultEl.className = 'demo-result show';
+    resultEl.innerHTML = '⏳ 双枢膳合正在为您分析...';
+
+    try {
+        const r = await fetch(API_BASE + '/api/query', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: 'demo_001',
+                query_text: query
+            })
+        });
+        const d = await r.json();
+
+        let html = '<strong>📋 ' + d.summary + '</strong><br><br>';
+
+        // Agent trace
+        html += '<em>Agent 执行追踪：</em><br>';
+        for (const m of d.agent_trace) {
+            const icon = m.status === 'completed' ? '✅' : '❌';
+            html += icon + ' <b>' + m.agent_name + '</b> (' + m.agent_role + ') — ' + m.reasoning + '<br>';
+        }
+
+        // Recipes
+        if (d.recipes && d.recipes.length > 0) {
+            html += '<br><em>推荐食谱：</em><br>';
+            for (const rcp of d.recipes) {
+                html += '🍽️ <b>' + rcp.name + '</b> ';
+                html += '| ' + rcp.nutrition_per_serving.calories + 'kcal ';
+                html += '| ' + rcp.tcm_benefits + '<br>';
+                html += '&nbsp;&nbsp;&nbsp;食材：' + rcp.ingredients.map(i => i.name).join('、') + '<br>';
+            }
+        }
+
+        // Safety
+        if (d.safety_warnings && d.safety_warnings.length > 0) {
+            html += '<br>⚠️ <b>安全提示：</b><br>';
+            for (const w of d.safety_warnings) {
+                html += '&nbsp;&nbsp;· ' + w.message + '（建议：' + w.recommendation + '）<br>';
+            }
+        } else {
+            html += '<br>✅ 安全校验通过<br>';
+        }
+
+        // Nutrition
+        if (d.nutrition_analysis) {
+            html += '<br><em>' + d.nutrition_analysis + '</em>';
+        }
+
+        if (d.seasonal_advice) {
+            html += '<br>🌿 当季养生：' + d.seasonal_advice;
+        }
+
+        resultEl.innerHTML = html;
+    } catch(e) {
+        resultEl.innerHTML = '❌ 请求失败：' + e.message + '<br><br>请确认 API 已启动：<code>uvicorn src.main:app --port 8000</code>';
+    }
+}
+
+// Allow Enter to submit
+document.getElementById('query').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        askAgent();
+    }
+});
+</script>
+
+</body>
+</html>
